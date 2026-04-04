@@ -55,3 +55,15 @@ npm install
 npm run dev
 
 Create a `.env` file in the root:
+
+
+---
+
+## 🚀 WHAT TO DO NOW
+
+Run these commands:
+
+```bash
+git add README.md
+git commit -m "Updated README with MongoDB integration and final structure"
+git push
