@@ -1,20 +1,13 @@
 const express = require('express');
+const connectDB = require('./config/db');
+const taskRoutes = require('./routes/taskRoutes');
+
 const app = express();
 
 app.use(express.json());
 
-const taskRoutes = require('./routes/taskRoutes');
+connectDB(); //connectDB();
 
-// Home route
-app.get('/', (req, res) => {
-  res.send("Task API is running 🚀");
-});
-
-// Task routes
 app.use('/tasks', taskRoutes);
 
-const PORT = 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+module.exports = app;

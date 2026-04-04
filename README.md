@@ -22,19 +22,6 @@ task-api/
 │── package.json
 
 ## ▶️ Run Locally
+```bash
 npm install
 npm run dev
-
-## 🔗 API Endpoints
-
-| Method | Endpoint | Description |
-|--------|--------|-------------|
-| GET | /tasks | Get all tasks |
-| POST | /tasks | Create new task |
-| PUT | /tasks/:id | Update task |
-| DELETE | /tasks/:id | Delete task |
-
----
-
-## 👨‍💻 Author
-Vishal Vijayan

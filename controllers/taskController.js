@@ -1,57 +1,55 @@
-const tasks = require('../models/taskModel');
+const Task = require('../models/taskModel');
 
 // GET all tasks
-const getAllTasks = (req, res) => {
-  res.json(tasks); // ✅ FIXED
+const getAllTasks = async (req, res) => {
+  const tasks = await Task.find();
+  res.json(tasks);
 };
 
 // GET task by ID
-const getTaskById = (req, res) => {
-  const task = tasks.find(t => t.id == req.params.id);
+const getTaskById = async (req, res) => {
+  const task = await Task.findById(req.params.id);
+
   if (!task) {
     return res.status(404).json({ message: 'Task not found' });
   }
+
   res.json(task);
 };
 
 // CREATE task
-const createTask = (req, res) => {
-  const newTask = {
-    id: tasks.length + 1,
+const createTask = async (req, res) => {
+  const newTask = new Task({
     title: req.body.title,
-    description: req.body.description,
-    completed: false
-  };
+    description: req.body.description
+  });
 
-  tasks.push(newTask); // ✅ VERY IMPORTANT
-
-  res.status(201).json(newTask);
+  const savedTask = await newTask.save();
+  res.status(201).json(savedTask);
 };
 
 // UPDATE task
-const updateTask = (req, res) => {
-  const task = tasks.find(t => t.id == req.params.id);
+const updateTask = async (req, res) => {
+  const updatedTask = await Task.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }
+  );
 
-  if (!task) {
+  if (!updatedTask) {
     return res.status(404).json({ message: 'Task not found' });
   }
 
-  task.title = req.body.title || task.title;
-  task.description = req.body.description || task.description;
-  task.completed = req.body.completed ?? task.completed;
-
-  res.json(task);
+  res.json(updatedTask);
 };
 
 // DELETE task
-const deleteTask = (req, res) => {
-  const index = tasks.findIndex(t => t.id == req.params.id);
+const deleteTask = async (req, res) => {
+  const deletedTask = await Task.findByIdAndDelete(req.params.id);
 
-  if (index === -1) {
+  if (!deletedTask) {
     return res.status(404).json({ message: 'Task not found' });
   }
-
-  tasks.splice(index, 1); // ✅ DO NOT use filter
 
   res.json({ message: 'Task deleted' });
 };
